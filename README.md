@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Grupo Ancon Inmobiliario
+## Reto Técnico - Módulo de Ventas (Next.js + TypeScript + MySQL + Tailwind CSS)
 
-## Getting Started
+Bienvenido 👋  
+Este es el reto técnico para evaluar tus habilidades como **Desarrollador Web** con las tecnologías:
 
-First, run the development server:
+- **Next.js** (App Router + Pages Router)  
+- **TypeScript**  
+- **Node.js 20.x.x**  
+- **MySQL**  
+- **Tailwind CSS**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📌 Enunciado
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tu tarea es desarrollar un **módulo de ventas** con un **CRUD completo**.  
+Al completar el reto, subir el codigo a un repositorio publico de su perfil en Github y enviar el enlace por whatsapp.
+Y, posteriormente se agendará una reunion para revisar lo realizado
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+El sistema debe permitir:
 
-## Learn More
+1. **Gestionar ventas**  
+   - Crear una nueva venta (role: asesor) 
+   - Editar una venta existente (role: supervisor) y aprobar la venta 
+   - Eliminar una venta (soft delete) (role: admin)  
+   - Listar todas las ventas.
 
-To learn more about Next.js, take a look at the following resources:
+2. **Generar pequeños reportes**  
+   - Total de ventas realizadas por rango de fechas.  
+   - Ventas por asesor 
+   - Ventas por tipo de venta.  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Interfaz de usuario**  
+   - Vista simple pero clara y usable.  
+   - Formularios para ingresar y editar ventas.  
+   - Tablas o tarjetas para visualizar datos.  
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+---
+**Modelos**
+**Venta**
+  - id INTEGER
+  - cli_nombre VARCHAR()
+  - cli_id VARCHAR()
+  - cli_fec_nac DATE
+  - cli_asesor VARCHAR()
+  - inv_code VARCHAR() -- Aleatorio F-M1-001 .... F-M1-999
+  - inv_precio DOUBLE
+  - inv_descuento DOUBLE
+  - inv_desc_extra DOUBLE
+  - inv_promo_desc DOUBLE
+  - inv_total DOUBLE
+  - venta_estado VARCHAR() "Ingresada" "Aprobada" "Anulada"
+  - deleted BOOLEAN
+  - date DATE
+  - created_at DATETIME
+  - updated_at DATETIME
 
-## Deploy on Vercel
+**User**
+  - id INTEGER
+  - user_name VARCHAR()
+  - user_username VARCHAR()
+  - user_role VARCHAR() -- "asesor" "supervisor" "admin"
+  - user_email VARCHAR()
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## 🛠️ Requisitos técnicos
+
+- API desarrollada en **Next.js v14.0.3** pages router - api routes, (conocimiento en app router es un plus).  
+- Conexión a **MySQL** (usa una tabla `ventas`, no hay restriccion de añadir mas tablas segun caracteristicas adicionales).  
+- Tipado estricto con **TypeScript**.  
+- Estilos con **Tailwind CSS**.  
+- Código organizado y buenas prácticas.
+- Definir flujo del proceso
+- Plus: despliegue en Vercel, conexion BBDD remota
+- Plus: segun tu criterio, añadir funcionalidades que potencien el modulo
+
+
+
+---

@@ -1,0 +1,17 @@
+import { get } from 'env-var';
+
+interface IEnvVar {
+    NODE_ENV: string;
+    DB_HOST: string;
+    DB_DATABASE: string;
+    DB_USER: string;
+    DB_PASSWORD: string;
+}
+
+export const envs: IEnvVar = {
+    NODE_ENV: get('NODE_ENV').required().asString(),
+    DB_HOST: get('DB_HOST').required().asString(),
+    DB_DATABASE: get('DB_DATABASE').required().asString(),
+    DB_USER: get('DB_USER').required().asString(),
+    DB_PASSWORD: get('DB_PASSWORD').required().asString(),
+}
