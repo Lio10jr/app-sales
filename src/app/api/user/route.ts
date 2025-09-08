@@ -57,7 +57,3 @@ export async function POST(req: NextRequest) {
         conn.quit();
     }
 }
-
-export async function isAuthenticated(req: NextRequest) {
-
-}
