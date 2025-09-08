@@ -7,5 +7,6 @@ export const conn = myqsl({
             database: envs.DB_DATABASE,
             user: envs.DB_USER,
             password: envs.DB_PASSWORD,
+            port: envs.DB_PORT
         }
     });
